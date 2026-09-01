@@ -12,7 +12,7 @@ import { createPlayerScreenStyle } from "./styles/createPlayerScreenStyle";
 
 import { FIGHTER_CLASSES } from "../models/FighterClass";
 
-export default function CreatePlayerScreen() {
+export default function CreatePlayerScreen({ navigation }: any) {
   const [name, setName] = useState("");
   const [gender, setGender] = useState("M");
   const [selectedClassId, setSelectedClassId] = useState(1);
@@ -166,7 +166,21 @@ export default function CreatePlayerScreen() {
         </View>
 
         <View style={createPlayerScreenStyle.confirmButtonSection}>
-          <TouchableOpacity style={createPlayerScreenStyle.confirmButton}>
+          <TouchableOpacity
+            style={createPlayerScreenStyle.confirmButton}
+            onPress={() => {
+              if (!name.trim()) {
+                alert("Por favor, digite o nome do lutador!");
+                return;
+              }
+
+              navigation.navigate("Specialization", {
+                fighterName: name,
+                gender: gender,
+                fighterClassId: selectedClassId,
+              });
+            }}
+          >
             <Text style={createPlayerScreenStyle.confirmTextButton}>
               CONTINUAR
             </Text>
